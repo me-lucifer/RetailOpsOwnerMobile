@@ -12,7 +12,7 @@ export default function SignInPage() {
 
   const handleSignIn = (event: React.FormEvent) => {
     event.preventDefault();
-    router.push('/dashboard');
+    router.push('/store-switcher');
   };
 
   return (
