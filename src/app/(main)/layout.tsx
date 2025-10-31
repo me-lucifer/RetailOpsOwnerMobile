@@ -24,6 +24,8 @@ export default function MainLayout({
         return 'More';
       case '/finance':
         return 'Finance';
+      case '/settings':
+        return 'Settings';
       default:
         return 'RetailOps';
     }

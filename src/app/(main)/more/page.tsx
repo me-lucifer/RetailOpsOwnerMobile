@@ -13,7 +13,7 @@ const moreCards = [
     {
         title: "Settings",
         description: "Manage your store and account settings.",
-        link: "#"
+        link: "/settings"
     },
     {
         title: "Support",
