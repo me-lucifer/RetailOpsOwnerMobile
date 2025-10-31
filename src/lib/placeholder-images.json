@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "milk-carton",
+      "description": "A carton of milk on a kitchen counter.",
+      "imageUrl": "https://images.unsplash.com/photo-1553301803-768cd4a59b9c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtaWxrJTIwY2FydG9ufGVufDB8fHx8MTc2MTg0NzQ5OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "milk carton"
+    },
+    {
+      "id": "iced-coffee",
+      "description": "A plastic cup of iced coffee.",
+      "imageUrl": "https://images.unsplash.com/photo-1549652127-2e5e59e86a7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxpY2VkJTIwY29mZmVlfGVufDB8fHx8MTc2MTgyODAwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "iced coffee"
+    },
+    {
+      "id": "coffee-beans",
+      "description": "A bag of coffee beans.",
+      "imageUrl": "https://images.unsplash.com/photo-1442550528053-c431ecb55509?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjb2ZmZWUlMjBiZWFuc3xlbnwwfHx8fDE3NjE4MzA0Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "coffee beans"
+    },
+    {
+      "id": "bread-loaf",
+      "description": "A loaf of freshly baked bread.",
+      "imageUrl": "https://images.unsplash.com/photo-1621930600086-aa547aad836a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YnJlYWQlMjBsb2FmfGVufDB8fHx8MTc2MTg5NDMzNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bread loaf"
+    },
+    {
+      "id": "avocado",
+      "description": "A single fresh avocado.",
+      "imageUrl": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhdm9jYWRvfGVufDB8fHx8MTc2MTg4ODYwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "avocado"
+    }
+  ]
 }
