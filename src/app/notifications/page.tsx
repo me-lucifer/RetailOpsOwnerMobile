@@ -2,15 +2,16 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import {
   ArrowLeft,
   AlertTriangle,
   Info,
   ChevronRight,
+  BellRing,
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import {
   Tabs,
   TabsContent,
@@ -24,6 +25,7 @@ import {
   SheetTitle,
   SheetDescription,
 } from '@/components/ui/sheet';
+import { EmptyState } from '@/components/ui/empty-state';
 
 type NotificationCategory = 'Alert' | 'Info';
 
@@ -91,6 +93,7 @@ export default function NotificationsPage() {
   );
   const [selectedNotification, setSelectedNotification] =
     useState<NotificationItem | null>(null);
+  const router = useRouter();
 
   const handleSelectNotification = (item: NotificationItem) => {
     setSelectedNotification(item);
@@ -99,12 +102,15 @@ export default function NotificationsPage() {
     );
   };
 
-  const renderNotificationList = (items: NotificationItem[]) => {
+  const renderNotificationList = (items: NotificationItem[], category: string) => {
     if (items.length === 0) {
       return (
-        <div className="text-center py-10">
-          <p className="text-text-muted">No notifications here.</p>
-        </div>
+        <EmptyState
+          icon={<BellRing className="w-8 h-8 text-primary" />}
+          title={`No ${category} notifications`}
+          description="Check back later for important updates."
+          className="mt-16"
+        />
       );
     }
     return (
@@ -156,16 +162,18 @@ export default function NotificationsPage() {
           </TabsList>
           <div className="p-4">
             <TabsContent value="all">
-              {renderNotificationList(notifications)}
+              {renderNotificationList(notifications, 'new')}
             </TabsContent>
             <TabsContent value="alerts">
               {renderNotificationList(
-                notifications.filter((n) => n.category === 'Alert')
+                notifications.filter((n) => n.category === 'Alert'),
+                'alert'
               )}
             </TabsContent>
             <TabsContent value="info">
               {renderNotificationList(
-                notifications.filter((n) => n.category === 'Info')
+                notifications.filter((n) => n.category === 'Info'),
+                'info'
               )}
             </TabsContent>
           </div>

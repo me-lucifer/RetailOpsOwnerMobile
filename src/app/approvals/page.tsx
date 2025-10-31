@@ -3,10 +3,11 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, CheckCircle, XCircle, Clock } from 'lucide-react';
+import { ArrowLeft, CheckCircle, XCircle, Clock, Check, Inbox } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ApprovalDrawer } from '@/components/approval-drawer';
+import { EmptyState } from '@/components/ui/empty-state';
 
 export type ApprovalStatus = 'pending' | 'approved' | 'rejected';
 
@@ -89,6 +90,8 @@ export default function ApprovalsPage() {
     );
     setSelectedApproval(null);
   };
+  
+  const pendingApprovals = approvals.filter(item => item.status === 'pending');
 
   return (
     <div className="flex flex-col h-full">
@@ -102,41 +105,52 @@ export default function ApprovalsPage() {
         <div className="w-10" />
       </header>
       <main className="flex-1 overflow-y-auto p-4 bg-surface text-foreground space-y-4">
-        {approvals.map((item) => (
-          <Card
-            key={item.id}
-            className="cursor-pointer hover:bg-muted/50"
-            onClick={() => setSelectedApproval(item)}
-          >
-            <CardContent className="p-4 flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <StatusIcon status={item.status} />
-                <div>
-                  <p className="font-semibold text-text-strong">{item.title}</p>
-                  <p className="text-sm text-text-muted">
-                    {item.store} &middot; {item.requester}
-                  </p>
+        {pendingApprovals.length > 0 ? (
+          approvals.map((item) => (
+            <Card
+              key={item.id}
+              className="cursor-pointer hover:bg-muted/50"
+              onClick={() => setSelectedApproval(item)}
+            >
+              <CardContent className="p-4 flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <StatusIcon status={item.status} />
+                  <div>
+                    <p className="font-semibold text-text-strong">{item.title}</p>
+                    <p className="text-sm text-text-muted">
+                      {item.store} &middot; {item.requester}
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <Badge
-                variant={
-                  item.status === 'approved'
-                    ? 'default'
-                    : item.status === 'rejected'
-                    ? 'destructive'
-                    : 'secondary'
-                }
-                className={item.status === 'approved' ? 'bg-success/20 text-success-foreground border-transparent' : item.status === 'rejected' ? 'bg-danger/20 text-danger-foreground border-transparent' : ''}
-              >
-                {item.status}
-              </Badge>
-            </CardContent>
-          </Card>
-        ))}
-        {approvals.filter(item => item.status === 'pending').length === 0 && (
-            <div className="text-center py-10">
-                <p className="text-text-muted">No pending approvals.</p>
-            </div>
+                <Badge
+                  variant={
+                    item.status === 'approved'
+                      ? 'default'
+                      : item.status === 'rejected'
+                      ? 'destructive'
+                      : 'secondary'
+                  }
+                  className={item.status === 'approved' ? 'bg-success/20 text-success-foreground border-transparent' : item.status === 'rejected' ? 'bg-danger/20 text-danger-foreground border-transparent' : ''}
+                >
+                  {item.status}
+                </Badge>
+              </CardContent>
+            </Card>
+          ))
+        ) : (
+            <EmptyState 
+              icon={<Inbox className="w-8 h-8 text-primary" />}
+              title="All caught up"
+              description="You have no pending approvals at this time."
+              action={{
+                  label: "Go to Dashboard",
+                  onClick: () => {
+                      // Using a simple location change since useRouter is not available here easily
+                      window.location.href = '/dashboard';
+                  }
+              }}
+              className="mt-16"
+            />
         )}
       </main>
       <ApprovalDrawer
