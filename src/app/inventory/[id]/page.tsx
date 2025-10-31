@@ -216,7 +216,9 @@ export default function ProductDetailPage() {
                     <Button variant="outline" asChild>
                       <Link href="/inventory/create-po">Create PO</Link>
                     </Button>
-                    <Button variant="outline">Transfer</Button>
+                    <Button variant="outline" asChild>
+                      <Link href={`/collab/new?sku=${product.sku}`}>Transfer</Link>
+                    </Button>
                 </div>
             </TabsContent>
 
