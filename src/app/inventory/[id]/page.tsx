@@ -213,7 +213,9 @@ export default function ProductDetailPage() {
                     </CardContent>
                 </Card>
                 <div className="grid grid-cols-2 gap-4">
-                    <Button variant="outline">Create PO</Button>
+                    <Button variant="outline" asChild>
+                      <Link href="/inventory/create-po">Create PO</Link>
+                    </Button>
                     <Button variant="outline">Transfer</Button>
                 </div>
             </TabsContent>

@@ -87,7 +87,7 @@ const analyticsTiles = [
 ];
 
 const quickActions = [
-  { label: 'Create PO', icon: FilePlus, link: '#' },
+  { label: 'Create PO', icon: FilePlus, link: '/inventory/create-po' },
   { label: 'Transfer Stock', icon: RefreshCw, link: '#' },
   { label: 'View Reports', icon: FileText, link: '#' },
 ];
@@ -198,10 +198,12 @@ export default function DashboardPage() {
 
       <div className="grid grid-cols-3 gap-4">
         {quickActions.map((action) => (
-          <Button key={action.label} variant="outline" className="flex-col h-auto py-3 gap-1">
-            <action.icon className="w-5 h-5" />
-            <span className="text-xs">{action.label}</span>
-          </Button>
+           <Button key={action.label} variant="outline" className="flex-col h-auto py-3 gap-1" asChild>
+             <Link href={action.link}>
+               <action.icon className="w-5 h-5" />
+               <span className="text-xs">{action.label}</span>
+             </Link>
+           </Button>
         ))}
       </div>
     </div>
