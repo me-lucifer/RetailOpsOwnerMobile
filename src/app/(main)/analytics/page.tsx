@@ -14,6 +14,11 @@ const analyticsCards = [
         title: "Seasonality",
         description: "Analyze monthly demand patterns for specific products.",
         link: "/analytics/seasonality"
+    },
+    {
+        title: "Assortment Optimizer",
+        description: "Get recommendations to optimize your product mix.",
+        link: "/analytics/assortment-optimizer"
     }
 ];
 
