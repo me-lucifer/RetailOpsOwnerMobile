@@ -39,6 +39,8 @@ export default function InventoryPage() {
     .filter(item => {
         return item.name.toLowerCase().includes(searchTerm.toLowerCase()) || item.sku.toLowerCase().includes(searchTerm.toLowerCase());
     });
+  
+  const showEmptyState = activeFilter === 'Low Stock' && !filteredInventory.some(i => i.status === 'low' || i.status === 'out');
 
   return (
     <div className="flex flex-col h-full">
@@ -73,7 +75,7 @@ export default function InventoryPage() {
         {filteredInventory.length > 0 ? (
           <div className="space-y-3">
             {filteredInventory.map((item) => (
-              <Card key={item.id} className="overflow-hidden" onClick={() => handleProductClick(item.id)}>
+              <Card key={item.id} className="overflow-hidden cursor-pointer transition-colors hover:bg-card/80 active:bg-card/90" onClick={() => handleProductClick(item.id)}>
                 <CardContent className="p-3 flex items-center gap-4">
                   <Image
                     src={item.imageUrl}
@@ -102,16 +104,16 @@ export default function InventoryPage() {
           </div>
         ) : (
           <EmptyState
-            icon={<PackageSearch className="w-8 h-8 text-primary" />}
-            title="No Items Found"
-            description="Your search or filter returned no results. Try adjusting your query."
-            action={{
+            icon={showEmptyState ? <PackagePlus className="w-8 h-8 text-primary" /> : <PackageSearch className="w-8 h-8 text-primary" />}
+            title={showEmptyState ? "No Low Stock" : "No Items Found"}
+            description={showEmptyState ? "All your inventory levels are healthy." : "Your search or filter returned no results. Try adjusting your query."}
+            action={!showEmptyState ? {
               label: "Clear Filters",
               onClick: () => {
                 setActiveFilter('All');
                 setSearchTerm('');
               },
-            }}
+            } : undefined}
             className="mt-16"
           />
         )}

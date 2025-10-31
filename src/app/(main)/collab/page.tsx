@@ -96,8 +96,8 @@ const StatusBadge = ({ status }: { status: TransferStatus }) => {
   }[status] as 'secondary' | 'outline' | 'default';
 
   const className = {
-    new: '',
-    requested: 'border-amber-500/50 text-amber-600',
+    new: 'text-blue-600 dark:text-blue-400 border-blue-500/50',
+    requested: 'border-amber-500/50 text-amber-600 dark:text-amber-400',
     scheduled: 'bg-success/20 text-success-foreground border-transparent',
   }[status];
 
@@ -113,7 +113,7 @@ const TransferCard = ({ item }: { item: TransferItem }) => {
   const isNeed = item.type === 'need';
   
   return (
-    <Card className="cursor-pointer" onClick={() => router.push(`/collab/${item.id}`)}>
+    <Card className="cursor-pointer transition-colors hover:bg-card/80 active:bg-card/90" onClick={() => router.push(`/collab/${item.id}`)}>
       <CardContent className="p-3 flex items-start gap-3">
         <Image
           src={item.imageUrl}

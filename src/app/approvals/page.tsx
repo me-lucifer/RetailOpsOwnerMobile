@@ -8,6 +8,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ApprovalDrawer } from '@/components/approval-drawer';
 import { EmptyState } from '@/components/ui/empty-state';
+import { useRouter } from 'next/navigation';
 
 export type ApprovalStatus = 'pending' | 'approved' | 'rejected';
 
@@ -74,7 +75,7 @@ const StatusIcon = ({ status }: { status: ApprovalStatus }) => {
       return <XCircle className="w-5 h-5 text-danger" />;
     case 'pending':
     default:
-      return <Clock className="w-5 h-5 text-warning" />;
+      return <Clock className="w-5 h-5 text-yellow-500" />;
   }
 };
 
@@ -83,6 +84,7 @@ export default function ApprovalsPage() {
   const [selectedApproval, setSelectedApproval] = useState<ApprovalItem | null>(
     null
   );
+  const router = useRouter();
 
   const handleUpdateStatus = (id: number, status: ApprovalStatus) => {
     setApprovals((prev) =>
@@ -109,7 +111,7 @@ export default function ApprovalsPage() {
           approvals.map((item) => (
             <Card
               key={item.id}
-              className="cursor-pointer hover:bg-muted/50"
+              className="cursor-pointer transition-colors hover:bg-card/80 active:bg-card/90"
               onClick={() => setSelectedApproval(item)}
             >
               <CardContent className="p-4 flex items-center justify-between">
@@ -130,7 +132,7 @@ export default function ApprovalsPage() {
                       ? 'destructive'
                       : 'secondary'
                   }
-                  className={item.status === 'approved' ? 'bg-success/20 text-success-foreground border-transparent' : item.status === 'rejected' ? 'bg-danger/20 text-danger-foreground border-transparent' : ''}
+                  className={item.status === 'approved' ? 'bg-success/20 text-success-foreground border-transparent' : item.status === 'rejected' ? 'bg-danger/20 text-danger-foreground border-transparent' : item.status === 'pending' ? 'bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 border-transparent' : ''}
                 >
                   {item.status}
                 </Badge>
@@ -144,10 +146,7 @@ export default function ApprovalsPage() {
               description="You have no pending approvals at this time."
               action={{
                   label: "Go to Dashboard",
-                  onClick: () => {
-                      // Using a simple location change since useRouter is not available here easily
-                      window.location.href = '/dashboard';
-                  }
+                  onClick: () => router.push('/dashboard')
               }}
               className="mt-16"
             />

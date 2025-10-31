@@ -88,8 +88,8 @@ const analyticsTiles = [
 
 const quickActions = [
   { label: 'Create PO', icon: FilePlus, link: '/inventory/create-po' },
-  { label: 'Transfer Stock', icon: RefreshCw, link: '#' },
-  { label: 'View Reports', icon: FileText, link: '#' },
+  { label: 'Transfer Stock', icon: RefreshCw, link: '/collab' },
+  { label: 'View Reports', icon: '#' },
 ];
 
 export default function DashboardPage() {
@@ -186,7 +186,7 @@ export default function DashboardPage() {
       <div className="space-y-4">
         {analyticsTiles.map((tile) => (
           <Link href={tile.link} key={tile.title} className="block">
-            <Card className="cursor-pointer hover:bg-muted/50">
+            <Card className="cursor-pointer transition-colors hover:bg-card/80 active:bg-card/90">
               <CardHeader>
                 <CardTitle className="text-base">{tile.title}</CardTitle>
                 <CardDescription>{tile.description}</CardDescription>

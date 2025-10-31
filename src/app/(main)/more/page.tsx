@@ -27,7 +27,7 @@ export default function MorePage() {
     <div className="space-y-4">
       {moreCards.map((card) => (
         <Link href={card.link} key={card.title} className="block">
-            <Card className="cursor-pointer hover:bg-muted/50">
+            <Card className="cursor-pointer transition-colors hover:bg-card/80 active:bg-card/90">
                 <CardHeader>
                     <div className="flex justify-between items-center">
                         <div>

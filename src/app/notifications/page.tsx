@@ -118,7 +118,7 @@ export default function NotificationsPage() {
         {items.map((item) => (
           <Card
             key={item.id}
-            className="cursor-pointer hover:bg-muted/50"
+            className="cursor-pointer transition-colors hover:bg-card/80 active:bg-card/90"
             onClick={() => handleSelectNotification(item)}
           >
             <CardContent className="p-3 flex items-center justify-between">

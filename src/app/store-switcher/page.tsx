@@ -50,7 +50,7 @@ export default function StoreSwitcherPage() {
       </header>
       <main className="flex-1 overflow-y-auto p-4 space-y-4">
         {stores.map((store) => (
-          <Card key={store.name} className="overflow-hidden" onClick={handleSelectStore}>
+          <Card key={store.name} className="overflow-hidden cursor-pointer transition-colors hover:bg-card/80 active:bg-card/90" onClick={handleSelectStore}>
             <CardContent className="p-4 flex items-center gap-4">
               <Avatar className="h-12 w-12 text-lg">
                 <AvatarFallback>{store.avatar}</AvatarFallback>
