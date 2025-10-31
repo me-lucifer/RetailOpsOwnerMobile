@@ -89,7 +89,7 @@ const analyticsTiles = [
 const quickActions = [
   { label: 'Create PO', icon: FilePlus, link: '/inventory/create-po' },
   { label: 'Transfer Stock', icon: RefreshCw, link: '/collab' },
-  { label: 'View Reports', icon: '#' },
+  { label: 'View Reports', icon: FileText, link: '#' },
 ];
 
 export default function DashboardPage() {
