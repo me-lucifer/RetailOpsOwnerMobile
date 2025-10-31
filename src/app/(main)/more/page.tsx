@@ -1,11 +1,45 @@
+'use client';
+
+import Link from 'next/link';
+import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { ChevronRight } from 'lucide-react';
+
+const moreCards = [
+    {
+        title: "Finance",
+        description: "View financial summaries and reports.",
+        link: "/finance"
+    },
+    {
+        title: "Settings",
+        description: "Manage your store and account settings.",
+        link: "#"
+    },
+    {
+        title: "Support",
+        description: "Get help and support.",
+        link: "#"
+    }
+];
 
 export default function MorePage() {
   return (
-    <div>
-      <h1 className="text-2xl font-semibold text-text-strong mb-4">More</h1>
-      <div className="bg-card rounded-xl shadow p-4">
-        <p className="text-text-muted">More options and settings coming soon.</p>
-      </div>
+    <div className="space-y-4">
+      {moreCards.map((card) => (
+        <Link href={card.link} key={card.title} className="block">
+            <Card className="cursor-pointer hover:bg-muted/50">
+                <CardHeader>
+                    <div className="flex justify-between items-center">
+                        <div>
+                            <CardTitle className="text-base">{card.title}</CardTitle>
+                            <CardDescription>{card.description}</CardDescription>
+                        </div>
+                        <ChevronRight className="w-5 h-5 text-text-muted" />
+                    </div>
+                </CardHeader>
+            </Card>
+        </Link>
+      ))}
     </div>
   );
 }

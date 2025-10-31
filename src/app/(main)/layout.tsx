@@ -22,6 +22,8 @@ export default function MainLayout({
         return 'Collab';
       case '/more':
         return 'More';
+      case '/finance':
+        return 'Finance';
       default:
         return 'RetailOps';
     }
