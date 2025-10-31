@@ -1,11 +1,40 @@
+'use client';
+
+import Link from 'next/link';
+import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { ChevronRight } from 'lucide-react';
+
+const analyticsCards = [
+    {
+        title: "Product Ranking",
+        description: "See your top performing products by revenue, profit, or velocity.",
+        link: "/analytics/product-ranking"
+    },
+    {
+        title: "Seasonality",
+        description: "Analyze monthly demand patterns for specific products.",
+        link: "/analytics/seasonality"
+    }
+];
 
 export default function AnalyticsPage() {
   return (
-    <div>
-      <h1 className="text-2xl font-semibold text-text-strong mb-4">Analytics</h1>
-      <div className="bg-card rounded-xl shadow p-4">
-        <p className="text-text-muted">Analytics features coming soon.</p>
-      </div>
+    <div className="space-y-4">
+      {analyticsCards.map((card) => (
+        <Link href={card.link} key={card.title} className="block">
+            <Card className="cursor-pointer hover:bg-muted/50">
+                <CardHeader>
+                    <div className="flex justify-between items-center">
+                        <div>
+                            <CardTitle className="text-base">{card.title}</CardTitle>
+                            <CardDescription>{card.description}</CardDescription>
+                        </div>
+                        <ChevronRight className="w-5 h-5 text-text-muted" />
+                    </div>
+                </CardHeader>
+            </Card>
+        </Link>
+      ))}
     </div>
   );
 }
