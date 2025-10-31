@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, Suspense } from 'react';
+import { useState, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -10,7 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Slider } from '@/components/ui/slider';
 import { useToast } from '@/hooks/use-toast';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { inventoryData } from '@/lib/inventory-data';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -21,88 +21,15 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
-type StockStatus = 'ok' | 'low' | 'out';
-
-interface InventoryItem {
-  id: string;
-  name: string;
-  sku: string;
-  onHand: number;
-  rop: number;
-  supplier: string;
-  imageUrl: string;
-  imageHint: string;
-  status: StockStatus;
-}
-
-const initialInventory: InventoryItem[] = [
-  {
-    id: '1',
-    name: 'A2 Milk 1L',
-    sku: 'DAI-00128',
-    onHand: 8,
-    rop: 10,
-    supplier: 'Dairy Farms Inc.',
-    imageUrl: PlaceHolderImages[0].imageUrl,
-    imageHint: PlaceHolderImages[0].imageHint,
-    status: 'low',
-  },
-  {
-    id: '2',
-    name: 'Iced Coffee 330ml',
-    sku: 'BEV-00456',
-    onHand: 25,
-    rop: 20,
-    supplier: 'Global Beverages',
-    imageUrl: PlaceHolderImages[1].imageUrl,
-    imageHint: PlaceHolderImages[1].imageHint,
-    status: 'ok',
-  },
-  {
-    id: '3',
-    name: 'Premium Coffee Beans 1kg',
-    sku: 'BEV-00101',
-    onHand: 15,
-    rop: 15,
-    supplier: 'Artisan Roasters',
-    imageUrl: PlaceHolderImages[2].imageUrl,
-    imageHint: PlaceHolderImages[2].imageHint,
-    status: 'ok',
-  },
-  {
-    id: '4',
-    name: 'Organic Bread Loaf',
-    sku: 'BAK-00321',
-    onHand: 5,
-    rop: 12,
-    supplier: 'Local Bakery Co.',
-    imageUrl: PlaceHolderImages[3].imageUrl,
-    imageHint: PlaceHolderImages[3].imageHint,
-    status: 'low',
-  },
-  {
-    id: '5',
-    name: 'Avocado (Single)',
-    sku: 'PRO-00987',
-    onHand: 0,
-    rop: 30,
-    supplier: 'Fresh Produce Dist.',
-    imageUrl: PlaceHolderImages[4].imageUrl,
-    imageHint: PlaceHolderImages[4].imageHint,
-    status: 'out',
-  },
-];
-
-
 function CreateTransferPageContents() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { toast } = useToast();
   
   const sku = searchParams.get('sku');
-  const product = initialInventory.find((item) => item.sku === sku);
+  const product = inventoryData.find((item) => item.sku === sku);
 
-  const [quantity, setQuantity] = useState(product ? product.rop - product.onHand : 10);
+  const [quantity, setQuantity] = useState(product ? Math.max(0, product.rop - product.onHand) : 10);
   const [margin, setMargin] = useState(60);
   const [partnerStore, setPartnerStore] = useState('Riverside');
 
@@ -157,7 +84,7 @@ function CreateTransferPageContents() {
           />
         </div>
         <div>
-          <h2 className="text-xl font-bold text-text-strong">{product.productName}</h2>
+          <h2 className="text-xl font-bold text-text-strong">{product.name}</h2>
           <p className="text-sm text-text-muted">SKU: {product.sku}</p>
         </div>
 

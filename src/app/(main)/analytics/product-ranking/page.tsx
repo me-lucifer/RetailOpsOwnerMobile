@@ -16,26 +16,17 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Progress } from '@/components/ui/progress';
+import { inventoryData } from '@/lib/inventory-data';
 
-interface RankingItem {
-  rank: number;
-  name: string;
-  score: number;
-  revenue: number;
-  profit: number;
-  velocity: number;
-}
-
-const rankingData: RankingItem[] = [
-  { rank: 1, name: 'Premium Coffee Beans 1kg', score: 95, revenue: 1250.50, profit: 560.20, velocity: 8.5 },
-  { rank: 2, name: 'Iced Coffee 330ml', score: 92, revenue: 1100.00, profit: 480.00, velocity: 12.2 },
-  { rank: 3, name: 'A2 Milk 1L', score: 88, revenue: 980.75, profit: 350.50, velocity: 15.1 },
-  { rank: 4, name: 'Organic Bread Loaf', score: 85, revenue: 850.20, profit: 400.10, velocity: 18.3 },
-  { rank: 5, name: 'Avocado (Single)', score: 70, revenue: 600.00, profit: 250.00, velocity: 25.0 },
-];
+const rankingData = inventoryData
+  .sort((a, b) => b.score - a.score)
+  .map((item, index) => ({ ...item, rank: index + 1 }));
 
 export default function ProductRankingPage() {
   const [activeFilter, setActiveFilter] = useState('30d');
+  
+  // Sorting is not implemented, but data is pre-sorted by score
+  const displayedData = rankingData;
 
   return (
     <div className="flex flex-col h-full bg-surface">
@@ -77,7 +68,7 @@ export default function ProductRankingPage() {
                     </TableRow>
                 </TableHeader>
                 <TableBody>
-                    {rankingData.map((item) => (
+                    {displayedData.map((item) => (
                         <TableRow key={item.rank}>
                             <TableCell className="font-medium">{item.rank}</TableCell>
                             <TableCell>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
@@ -16,7 +16,6 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
-  CardDescription,
 } from '@/components/ui/card';
 import {
   ChartContainer,
@@ -24,14 +23,13 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
-
-const forecastData = Array.from({ length: 12 }, (_, i) => ({
-  month: new Date(0, i).toLocaleString('default', { month: 'short' }),
-  forecast: Math.floor(Math.random() * 500) + 100,
-}));
+import { inventoryData, getSeasonalityData, getSeasonalityInsight } from '@/lib/inventory-data';
 
 export default function SeasonalityPage() {
-    const [selectedProduct, setSelectedProduct] = useState('BEV-00101');
+    const [selectedProduct, setSelectedProduct] = useState('BEV-00456'); // Default to Iced Coffee
+    
+    const forecastData = useMemo(() => getSeasonalityData(selectedProduct), [selectedProduct]);
+    const seasonalityInsight = useMemo(() => getSeasonalityInsight(selectedProduct), [selectedProduct]);
     
   return (
     <div className="flex flex-col h-full bg-surface">
@@ -50,9 +48,9 @@ export default function SeasonalityPage() {
             <SelectValue placeholder="Select a product" />
             </SelectTrigger>
             <SelectContent>
-            <SelectItem value="BEV-00101">Premium Coffee Beans 1kg</SelectItem>
-            <SelectItem value="BEV-00456">Iced Coffee 330ml</SelectItem>
-            <SelectItem value="DAI-00128">A2 Milk 1L</SelectItem>
+            {inventoryData.map(product => (
+                <SelectItem key={product.sku} value={product.sku}>{product.name}</SelectItem>
+            ))}
             </SelectContent>
         </Select>
 
@@ -79,9 +77,7 @@ export default function SeasonalityPage() {
                 <CardTitle className="text-base">Insight</CardTitle>
             </CardHeader>
             <CardContent>
-                <p className="text-sm text-text-muted">
-                    Sales for <span className="font-semibold text-text-strong">Premium Coffee Beans</span> show strong seasonality, peaking in the colder months (Oct - Jan). Consider increasing stock levels and running promotions during this period to maximize revenue.
-                </p>
+                <p className="text-sm text-text-muted" dangerouslySetInnerHTML={{ __html: seasonalityInsight }} />
             </CardContent>
         </Card>
       </main>

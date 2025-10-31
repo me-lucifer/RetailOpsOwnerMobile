@@ -24,107 +24,12 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
-
-type StockStatus = 'ok' | 'low' | 'out';
-
-interface InventoryItem {
-  id: string;
-  name: string;
-  sku: string;
-  category: string;
-  onHand: number;
-  rop: number;
-  leadTime: number;
-  supplier: string;
-  lastReceived: string;
-  imageUrl: string;
-  imageHint: string;
-  status: StockStatus;
-}
-
-const initialInventory: InventoryItem[] = [
-  {
-    id: '1',
-    name: 'A2 Milk 1L',
-    sku: 'DAI-00128',
-    category: 'Dairy',
-    onHand: 8,
-    rop: 10,
-    leadTime: 3,
-    supplier: 'Dairy Farms Inc.',
-    lastReceived: '2024-07-15',
-    imageUrl: PlaceHolderImages[0].imageUrl,
-    imageHint: PlaceHolderImages[0].imageHint,
-    status: 'low',
-  },
-  {
-    id: '2',
-    name: 'Iced Coffee 330ml',
-    sku: 'BEV-00456',
-    category: 'Beverages',
-    onHand: 25,
-    rop: 20,
-    leadTime: 2,
-    supplier: 'Global Beverages',
-    lastReceived: '2024-07-18',
-    imageUrl: PlaceHolderImages[1].imageUrl,
-    imageHint: PlaceHolderImages[1].imageHint,
-    status: 'ok',
-  },
-  {
-    id: '3',
-    name: 'Premium Coffee Beans 1kg',
-    sku: 'BEV-00101',
-    category: 'Beverages',
-    onHand: 15,
-    rop: 15,
-    leadTime: 5,
-    supplier: 'Artisan Roasters',
-    lastReceived: '2024-07-10',
-    imageUrl: PlaceHolderImages[2].imageUrl,
-    imageHint: PlaceHolderImages[2].imageHint,
-    status: 'ok',
-  },
-  {
-    id: '4',
-    name: 'Organic Bread Loaf',
-    sku: 'BAK-00321',
-    category: 'Bakery',
-    onHand: 5,
-    rop: 12,
-    leadTime: 1,
-    supplier: 'Local Bakery Co.',
-    lastReceived: '2024-07-19',
-    imageUrl: PlaceHolderImages[3].imageUrl,
-    imageHint: PlaceHolderImages[3].imageHint,
-    status: 'low',
-  },
-  {
-    id: '5',
-    name: 'Avocado (Single)',
-    sku: 'PRO-00987',
-    category: 'Produce',
-    onHand: 0,
-    rop: 30,
-    leadTime: 4,
-    supplier: 'Fresh Produce Dist.',
-    lastReceived: '2024-07-12',
-    imageUrl: PlaceHolderImages[4].imageUrl,
-    imageHint: PlaceHolderImages[4].imageHint,
-    status: 'out',
-  },
-];
+import { inventoryData, getSeasonalityData, getSeasonalityInsight } from '@/lib/inventory-data';
 
 const salesData = Array.from({ length: 30 }, (_, i) => ({
   date: `D-${30 - i}`,
   sales: Math.floor(Math.random() * 20) + 5,
-}));
-
-const forecastData = Array.from({ length: 12 }, (_, i) => ({
-  month: new Date(0, i).toLocaleString('default', { month: 'short' }),
-  forecast: Math.floor(Math.random() * 500) + 100,
 }));
 
 const monthSeasonality = [
@@ -134,11 +39,10 @@ const monthSeasonality = [
     { month: 'Oct', intensity: 4 }, { month: 'Nov', intensity: 5 }, { month: 'Dec', intensity: 5 },
 ];
 
-
 export default function ProductDetailPage() {
   const params = useParams();
   const { id } = params;
-  const product = initialInventory.find((item) => item.id === id);
+  const product = inventoryData.find((item) => item.id === id);
 
   if (!product) {
     return (
@@ -158,6 +62,9 @@ export default function ProductDetailPage() {
       </div>
     );
   }
+  
+  const forecastData = getSeasonalityData(product.sku);
+  const seasonalityInsight = getSeasonalityInsight(product.sku);
 
   return (
     <div className="flex flex-col h-full bg-surface">
@@ -241,15 +148,15 @@ export default function ProductDetailPage() {
                         <div className="grid grid-cols-3 gap-4 text-center mt-4">
                             <div>
                                 <p className="text-xs text-text-muted">Revenue</p>
-                                <p className="font-bold text-lg text-text-strong">$1.2k</p>
+                                <p className="font-bold text-lg text-text-strong">${(product.revenue / 4).toLocaleString()}</p>
                             </div>
                             <div>
                                 <p className="text-xs text-text-muted">Units</p>
-                                <p className="font-bold text-lg text-text-strong">450</p>
+                                <p className="font-bold text-lg text-text-strong">{Math.floor(product.velocity * 30)}</p>
                             </div>
                             <div>
                                 <p className="text-xs text-text-muted">Margin</p>
-                                <p className="font-bold text-lg text-text-strong">42%</p>
+                                <p className="font-bold text-lg text-text-strong">{((product.profit / product.revenue) * 100).toFixed(1)}%</p>
                             </div>
                         </div>
                     </CardContent>
@@ -277,21 +184,10 @@ export default function ProductDetailPage() {
                 </Card>
                  <Card>
                     <CardHeader>
-                        <CardTitle className="text-base">Month Seasonality</CardTitle>
+                        <CardTitle className="text-base">Insight</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <div className="flex flex-wrap gap-2">
-                             {monthSeasonality.map(({month, intensity}) => (
-                                <div key={month} className={cn("rounded-md text-xs px-2 py-1", 
-                                    intensity === 1 && "bg-blue-100 text-blue-800",
-                                    intensity === 2 && "bg-blue-200 text-blue-900",
-                                    intensity === 3 && "bg-green-200 text-green-900",
-                                    intensity === 4 && "bg-yellow-200 text-yellow-900",
-                                    intensity === 5 && "bg-red-300 text-red-900 font-semibold"
-                                )}>{month}</div>
-                            ))}
-                        </div>
-                        <p className="text-sm text-text-muted mt-4">Seasonality: <span className="font-semibold text-text-strong">High in Nov–Dec</span></p>
+                        <p className="text-sm text-text-muted" dangerouslySetInnerHTML={{ __html: seasonalityInsight }} />
                     </CardContent>
                 </Card>
             </TabsContent>

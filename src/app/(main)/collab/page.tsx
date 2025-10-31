@@ -11,7 +11,7 @@ import {
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { inventoryData } from '@/lib/inventory-data';
 import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { ArrowRightLeft } from 'lucide-react';
@@ -37,10 +37,10 @@ const collabData: TransferItem[] = [
   {
     id: '1',
     type: 'need',
-    productName: 'Organic Bread Loaf',
+    productName: inventoryData.find(p => p.sku === 'BAK-00321')?.name || 'Organic Bread Loaf',
     productSku: 'BAK-00321',
-    imageUrl: PlaceHolderImages[3].imageUrl,
-    imageHint: PlaceHolderImages[3].imageHint,
+    imageUrl: inventoryData.find(p => p.sku === 'BAK-00321')?.imageUrl || '',
+    imageHint: inventoryData.find(p => p.sku === 'BAK-00321')?.imageHint || '',
     quantity: 10,
     store: 'Riverside',
     eta: '2 days',
@@ -50,10 +50,10 @@ const collabData: TransferItem[] = [
   {
     id: '2',
     type: 'need',
-    productName: 'Avocado (Single)',
+    productName: inventoryData.find(p => p.sku === 'PRO-00987')?.name || 'Avocado (Single)',
     productSku: 'PRO-00987',
-    imageUrl: PlaceHolderImages[4].imageUrl,
-    imageHint: PlaceHolderImages[4].imageHint,
+    imageUrl: inventoryData.find(p => p.sku === 'PRO-00987')?.imageUrl || '',
+    imageHint: inventoryData.find(p => p.sku === 'PRO-00987')?.imageHint || '',
     quantity: 20,
     store: 'Midtown',
     eta: '1 day',
@@ -63,10 +63,10 @@ const collabData: TransferItem[] = [
   {
     id: '3',
     type: 'surplus',
-    productName: 'Premium Coffee Beans 1kg',
+    productName: inventoryData.find(p => p.sku === 'BEV-00101')?.name || 'Premium Coffee Beans 1kg',
     productSku: 'BEV-00101',
-    imageUrl: PlaceHolderImages[2].imageUrl,
-    imageHint: PlaceHolderImages[2].imageHint,
+    imageUrl: inventoryData.find(p => p.sku === 'BEV-00101')?.imageUrl || '',
+    imageHint: inventoryData.find(p => p.sku === 'BEV-00101')?.imageHint || '',
     quantity: 12,
     store: 'Midtown',
     eta: '1 day',
@@ -76,10 +76,10 @@ const collabData: TransferItem[] = [
   {
     id: '4',
     type: 'surplus',
-    productName: 'Iced Coffee 330ml',
+    productName: inventoryData.find(p => p.sku === 'BEV-00456')?.name || 'Iced Coffee 330ml',
     productSku: 'BEV-00456',
-    imageUrl: PlaceHolderImages[1].imageUrl,
-    imageHint: PlaceHolderImages[1].imageHint,
+    imageUrl: inventoryData.find(p => p.sku === 'BEV-00456')?.imageUrl || '',
+    imageHint: inventoryData.find(p => p.sku === 'BEV-00456')?.imageHint || '',
     quantity: 30,
     store: 'Riverside',
     eta: '2 days',

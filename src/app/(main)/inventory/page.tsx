@@ -8,81 +8,9 @@ import { Badge } from '@/components/ui/badge';
 import { Search, ListFilter, ChevronRight, PackageSearch, PackagePlus } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { inventoryData, InventoryItem, StockStatus } from '@/lib/inventory-data';
 import { EmptyState } from '@/components/ui/empty-state';
 import Link from 'next/link';
-
-type StockStatus = 'ok' | 'low' | 'out';
-
-interface InventoryItem {
-  id: string;
-  name: string;
-  sku: string;
-  onHand: number;
-  rop: number;
-  supplier: string;
-  imageUrl: string;
-  imageHint: string;
-  status: StockStatus;
-}
-
-const initialInventory: InventoryItem[] = [
-  {
-    id: '1',
-    name: 'A2 Milk 1L',
-    sku: 'DAI-00128',
-    onHand: 8,
-    rop: 10,
-    supplier: 'Dairy Farms Inc.',
-    imageUrl: PlaceHolderImages[0].imageUrl,
-    imageHint: PlaceHolderImages[0].imageHint,
-    status: 'low',
-  },
-  {
-    id: '2',
-    name: 'Iced Coffee 330ml',
-    sku: 'BEV-00456',
-    onHand: 25,
-    rop: 20,
-    supplier: 'Global Beverages',
-    imageUrl: PlaceHolderImages[1].imageUrl,
-    imageHint: PlaceHolderImages[1].imageHint,
-    status: 'ok',
-  },
-  {
-    id: '3',
-    name: 'Premium Coffee Beans 1kg',
-    sku: 'BEV-00101',
-    onHand: 15,
-    rop: 15,
-    supplier: 'Artisan Roasters',
-    imageUrl: PlaceHolderImages[2].imageUrl,
-    imageHint: PlaceHolderImages[2].imageHint,
-    status: 'ok',
-  },
-  {
-    id: '4',
-    name: 'Organic Bread Loaf',
-    sku: 'BAK-00321',
-    onHand: 5,
-    rop: 12,
-    supplier: 'Local Bakery Co.',
-    imageUrl: PlaceHolderImages[3].imageUrl,
-    imageHint: PlaceHolderImages[3].imageHint,
-    status: 'low',
-  },
-  {
-    id: '5',
-    name: 'Avocado (Single)',
-    sku: 'PRO-00987',
-    onHand: 0,
-    rop: 30,
-    supplier: 'Fresh Produce Dist.',
-    imageUrl: PlaceHolderImages[4].imageUrl,
-    imageHint: PlaceHolderImages[4].imageHint,
-    status: 'out',
-  },
-];
 
 const StatusIndicator = ({ status }: { status: StockStatus }) => {
   const color = {
@@ -95,24 +23,34 @@ const StatusIndicator = ({ status }: { status: StockStatus }) => {
 
 export default function InventoryPage() {
   const [activeFilter, setActiveFilter] = useState('All');
+  const [searchTerm, setSearchTerm] = useState('');
   const router = useRouter();
 
   const handleProductClick = (productId: string) => {
     router.push(`/inventory/${productId}`);
   };
 
-  const filteredInventory = initialInventory.filter(item => {
-    if (activeFilter === 'Low Stock') return item.status === 'low' || item.status === 'out';
-    // 'By Category' filter is not implemented yet
-    return true;
-  });
+  const filteredInventory = inventoryData
+    .filter(item => {
+      if (activeFilter === 'Low Stock') return item.status === 'low' || item.status === 'out';
+      if (activeFilter === 'By Category') return true; // Category filtering UI not implemented
+      return true;
+    })
+    .filter(item => {
+        return item.name.toLowerCase().includes(searchTerm.toLowerCase()) || item.sku.toLowerCase().includes(searchTerm.toLowerCase());
+    });
 
   return (
     <div className="flex flex-col h-full">
       <div className="p-4 space-y-4 bg-card border-b">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted" />
-          <Input placeholder="Search inventory..." className="pl-10" />
+          <Input 
+            placeholder="Search inventory..." 
+            className="pl-10" 
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
           <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2">
             <ListFilter className="w-5 h-5 text-text-muted" />
           </Button>
@@ -165,11 +103,14 @@ export default function InventoryPage() {
         ) : (
           <EmptyState
             icon={<PackageSearch className="w-8 h-8 text-primary" />}
-            title="No Low Stock Items"
-            description="All your products are currently well-stocked. Great job!"
+            title="No Items Found"
+            description="Your search or filter returned no results. Try adjusting your query."
             action={{
-              label: "Create Purchase Order",
-              onClick: () => router.push('/inventory/create-po'),
+              label: "Clear Filters",
+              onClick: () => {
+                setActiveFilter('All');
+                setSearchTerm('');
+              },
             }}
             className="mt-16"
           />
