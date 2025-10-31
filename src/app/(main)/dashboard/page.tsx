@@ -15,6 +15,7 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts';
+import Link from 'next/link';
 
 const kpiData = [
   {
@@ -82,7 +83,7 @@ const kpiData = [
 const analyticsTiles = [
   { title: 'Forecast Highlights', description: 'Next 7 days demand', link: '#' },
   { title: 'Top Movers', description: 'Top 5 SKUs by velocity', link: '#' },
-  { title: 'Approvals', description: '3 pending', link: '#' },
+  { title: 'Approvals', description: '3 pending', link: '/approvals' },
 ];
 
 const quickActions = [
@@ -184,12 +185,14 @@ export default function DashboardPage() {
 
       <div className="space-y-4">
         {analyticsTiles.map((tile) => (
-          <Card key={tile.title} className="cursor-pointer hover:bg-muted/50">
-            <CardHeader>
-              <CardTitle className="text-base">{tile.title}</CardTitle>
-              <CardDescription>{tile.description}</CardDescription>
-            </CardHeader>
-          </Card>
+          <Link href={tile.link} key={tile.title} className="block">
+            <Card className="cursor-pointer hover:bg-muted/50">
+              <CardHeader>
+                <CardTitle className="text-base">{tile.title}</CardTitle>
+                <CardDescription>{tile.description}</CardDescription>
+              </CardHeader>
+            </Card>
+          </Link>
         ))}
       </div>
 
